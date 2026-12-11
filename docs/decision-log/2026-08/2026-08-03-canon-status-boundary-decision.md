@@ -77,6 +77,31 @@ Merge remains blocked pending separate Human Owner confirmation.
 
 Canonicalization remains blocked pending a separate explicit Human Owner decision.
 
+### Subsequent implementation reconciliation — 2026-12-11
+
+A read-only repository review identified a mismatch between the historical three-file PR description and the current two-file implementation scope of PR #172.
+
+The verified pre-correction branch head was:
+
+`ae0be52912d1faa229d8bdf883a81aa133806f3a`
+
+The current PR diff contains:
+
+- `docs/decision-log/2026-08/2026-08-03-canon-status-boundary-decision.md`
+- `docs/project-status.md`
+
+The historical README modification is no longer part of the PR diff. The current README on `main` already distinguishes repository presence and merge from explicit Human Owner canonicalization.
+
+The original decision, its historical scope, and previous status records remain unchanged.
+
+The December 2026 reconciliation is limited to correcting the implementation description and preserving verification traceability.
+
+No new architectural decision, review authorization, merge authorization, or canonicalization decision is established by this reconciliation.
+
+PR #172 remains Ready for review / non-canonical / unmerged.
+
+Merge and canonicalization remain separately blocked pending explicit Human Owner decisions.
+
 ---
 
 ## Block 5 Verification
@@ -102,8 +127,10 @@ Canonicalization remains blocked pending a separate explicit Human Owner decisio
   - PR #172 current state and review threads
 
 - Remaining Uncertainty:
-  - None identified regarding the confirmed Canon/status boundary.
-  - Merge and canonicalization remain separate future decisions.
+  - No substantive contradiction was identified in the recorded Canon/status boundary during the December 2026 repository review.
+  - The original Human Owner confirmation is documented in the existing Decision Log record. The originating conversation was not independently reverified during this reconciliation.
+  - Historical authorization for the September 2026 branch synchronization was not independently reverified.
+  - Merge and canonicalization remain separate future decisions requiring explicit Human Owner confirmation.
 
 - Human Rationale:
   - Repository state and canonical status must remain separate so that commit, PR, merge, repeated use, or public visibility cannot silently create architectural authority.
