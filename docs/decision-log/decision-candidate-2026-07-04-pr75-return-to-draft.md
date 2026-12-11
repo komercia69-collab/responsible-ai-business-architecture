@@ -34,7 +34,7 @@ A subsequent scoped correction updated the PR #75 body to remove a misleading re
 
 The reason was not rejection of PR #75 content. The reason was governance consistency at the time of action.
 
-A read-only clarification review found that PR #75 was marked ready-for-review, but no merged Decision Log record could be found at that time to independently verify that authorization. Based on that finding, the safer RABA action was taken: return PR #75 to draft.
+A read-only clarification review found that PR #75 was marked ready-for-review, but no merged Decision Log record could be found at that time to independently verify that authorization. Based on the incomplete verification result available at that time, a precautionary return of PR #75 to draft was subsequently performed under reported scoped Human Owner authorization. The absence of a discovered authorization record did not establish the absence of authorization.
 
 A later consistency check found that commit `85a40db` on `main` does provide a merged Decision Log record (`docs/decision-log/2026-07/2026-07-04-pr-75-ready-for-review-confirmation.md`), confirming a prior Human Owner authorization for PR #75 ready-for-review for human review only. See section 3a for the full chronology correction.
 
@@ -221,7 +221,7 @@ the prior ready-for-review authorization was invalid
 The decision records that:
 
 ```text
-The return-to-draft was a cautious, correct governance action at the time it was taken.
+The return-to-draft was a precautionary governance action based on the verification result available at the time. The later discovery of commit 85a40db requires reassessment of the factual basis of that action. It does not independently establish that the action was either necessary or unjustified.
 A prior merged Decision Log record (commit 85a40db) confirms the earlier ready-for-review authorization.
 The current state is draft pending renewed Human Owner decision.
 ```
@@ -266,8 +266,7 @@ The following issues remain unresolved:
 5. The creation of docs/core/candidates/ on main has not been authorized.
 6. No part of PR #75 has been canonicalized.
 7. This decision candidate has not been merged and is not canon.
-8. Commit 85a40db proves prior ready-for-review authorization existed, but the Human Owner
-   must make a renewed decision about the current PR #75 state.
+8. Commit 85a40db contains a repository record of prior ready-for-review authorization. The originating Human Owner confirmation has not been independently reverified during the December 2026 review. A renewed Human Owner decision is required for any future ready-for-review transition.
 ```
 
 ## 10. Future Required Decisions
@@ -335,7 +334,13 @@ No such confirmation is granted by this decision candidate.
 This event reinforces core RABA governance rules:
 
 ```text
-If an approval cannot be found during a review, the system must move toward the safer governance state.
+If an approval cannot be located or verified, the system must distinguish missing evidence from missing authorization.
+
+The affected execution must remain blocked pending sufficient verification or an explicit Human Owner decision.
+
+Blocking the system's own execution does not independently authorize changes to external system state.
+
+Any external state change requires an applicable, explicit and scoped authorization.
 ```
 
 And:
@@ -359,8 +364,11 @@ With commit `85a40db` now known, the record is corrected: a prior authorization 
 A related operational rule is also reinforced:
 
 ```text
-If a PR body contains a misleading approval claim, the claim must be corrected or clearly bounded
-so it cannot be mistaken for Human Owner authorization.
+If a PR body contains a potentially misleading approval claim, the discrepancy must be identified and reported.
+
+A correction may be prepared without changing repository state. Any actual modification requires applicable Human Owner authorization.
+
+The corrected wording must distinguish recorded historical approval, current operational state, and authorization for future actions.
 ```
 
 ## 13. Recommended Next Best Step
@@ -374,7 +382,7 @@ Human Owner decides whether to:
 3. Merge or revise this Decision Candidate (PR #168).
 ```
 
-A separate operational overview refresh may also be prepared to reflect:
+The following operational overview items are retained as historical context from the July 2026 record. Their present validity was not established by the December 2026 review. They must not be interpreted as current operational instructions or verified current status:
 
 ```text
 PR #75 returned to draft then chronology corrected.
@@ -405,3 +413,45 @@ canonicalization instruction
 rejection of PR #75
 Human Owner architectural decision
 ```
+
+## 15. Subsequent Verification and Scope Reconciliation — 2026-12-11
+
+### Verification scope
+
+A read-only review was conducted to assess the historical evidence, authorization boundaries, and continuing operational relevance of this Decision Candidate.
+
+Pre-correction PR #168 head:
+
+`91d27e175fba965c12d0f7da45e62ddbc896af2a`
+
+### Directly verified repository evidence
+
+- Commit `85a40db3938622d6b496a9af8988a4aa705129aa` exists and records the earlier ready-for-review confirmation.
+- Commit `7f8548cac6fc230a385d9e597e297f146c01dbe3` introduced this Decision Candidate.
+- Commit `91d27e175fba965c12d0f7da45e62ddbc896af2a` corrected its chronology.
+- PR #75 remains open, draft, and unmerged.
+- PR #168 remains open, draft, and unmerged.
+
+### Reported historical evidence
+
+The original scoped Human Owner authorizations and the execution sequence reported by Claude Code are retained as historical evidence.
+
+The originating conversations, exact execution timestamps, and completeness of the initial authorization search were not independently reverified during this review.
+
+### Governance clarification
+
+Failure to locate an authorization record does not establish that authorization was absent.
+
+A precautionary execution block must be distinguished from an external state change. The latter requires applicable authorization.
+
+Later discovery of relevant evidence requires reassessment of the factual basis of the earlier action, without automatically restoring an earlier operational state.
+
+### Status and restrictions
+
+This reconciliation preserves the historical record and clarifies its verification and authority boundaries.
+
+It does not establish a new canonical governance rule or independently validate the earlier actions.
+
+PR #168 remains a non-canonical Decision Candidate and operational review aid.
+
+No ready-for-review transition, merge, canonicalization, branch synchronization, or modification of PR #75 is authorized by this reconciliation.
